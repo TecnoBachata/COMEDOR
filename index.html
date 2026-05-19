@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Comedor</title>
+  </head>
+
+  <body>
+    <section id="body">
+      <h2>El Comedor</h2>
+      <button id="body_btNuevoComensal">Nuevo Comensal</button><br />
+      <section
+        id="Comensal"
+        hidden
+        style="
+          margin-top: 20px;
+          border: 1px solid #ccc;
+          padding: 15px;
+          width: 300px;
+        "
+      >
+        <h5 id="Comensal_lblComensal">Procesar Comensal</h5>
+        <div>
+          <label
+            >Nombre:
+            <input
+              type="text"
+              id="Comensal_inNombre"
+              placeholder="Nombre del Comensal"
+            />
+          </label>
+        </div>
+        <div>
+          <label
+            >Tipo de Comida:
+            <select id="Comensal_inTipoComida">
+              <option value="empanada">Empanada</option>
+              <option value="pastelito">Pastelito</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <label
+            >Cantidad:
+            <input type="number" id="Comensal_inCantidad" placeholder="Ej: 3" />
+          </label>
+        </div>
+        <div>
+          <label>
+            <input type="checkbox" id="Comensal_inQuiereJugo" /> ¿Quiere jugo?
+          </label>
+        </div>
+        <br />
+        <button id="Comensal_btCancelar">Cancelar</button>
+        <button id="Comensal_btAceptar">Aceptar</button>
+      </section>
+      <hr />
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Total (Bs.)</th>
+          </tr>
+        </thead>
+        <tbody id="body_Comensales"></tbody>
+      </table>
+      <hr />
+      <div>
+        Empanadas restantes: <span id="body_lblEmpanadasRestantes">0</span>
+      </div>
+      <div>
+        Pastelitos restantes: <span id="body_lblPastelitosRestantes">0</span>
+      </div>
+      <div>Jugos restantes: <span id="body_lblJugosRestantes">0</span></div>
+      <div>Dinero recibido: Bs.<span id="body_lblDineroRecibido">0</span></div>
+    </section>
+
+    <script type="module">
+      import Cl_cComedor from "./dist/controllers/Cl_cComedor.js";
+      import Cl_cComensal from "./dist/controllers/Cl_cComensal.js";
+
+      // Importamos SOLO las vistas planas
+      import Cl_vComedor from "./dist/views/Cl_vComedor.js";
+      import Cl_vComensal from "./dist/views/Cl_vComensal.js";
+
+      // 1. Instanciamos las vistas
+      const vistaComedor = new Cl_vComedor();
+      const vistaComensal = new Cl_vComensal();
+
+      // 2. Inyectamos las vistas en los controladores
+      const controladorComensal = new Cl_cComensal(vistaComensal);
+      new Cl_cComedor(vistaComedor, controladorComensal);
+    </script>
+  </body>
+</html>
